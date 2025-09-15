@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to use exact Luminou brand colors from specification */
+  --background: #47476d; /* Roxo principal (fundo) */
+  --foreground: #ffffff; /* Branco para texto em fundos escuros */
+  --card: #7d7da3; /* Roxo claro para cards e seções claras */
+  --card-foreground: #ffffff; /* Branco para texto em cards */
+  --popover: #47476d; /* Mesmo que background */
+  --popover-foreground: #ffffff; /* Branco para popover */
+  --primary: #f4b942; /* Amarelo principal (logo) */
+  --primary-foreground: #333333; /* Cinza escuro para texto em amarelo */
+  --secondary: #5c5c85; /* Roxo médio para backgrounds alternados */
+  --secondary-foreground: #ffffff; /* Branco para texto em secondary */
+  --muted: #7d7da3; /* Roxo claro para elementos muted */
+  --muted-foreground: #d5d5e6; /* Roxo muito claro para texto muted */
+  --accent: #f4b942; /* Amarelo principal para acentos */
+  --accent-foreground: #333333; /* Cinza escuro para texto em accent */
+  --destructive: #dc2626; /* Vermelho para erros */
+  --destructive-foreground: #ffffff; /* Branco para texto destructive */
+  --border: #d5d5e6; /* Roxo muito claro para bordas sutis */
+  --input: #5c5c85; /* Roxo médio para inputs */
+  --ring: #ffcc4d; /* Amarelo médio para focus ring */
+  --chart-1: #f4b942; /* Amarelo principal */
+  --chart-2: #ffcc4d; /* Amarelo médio */
+  --chart-3: #ffe184; /* Amarelo claro */
+  --chart-4: #7d7da3; /* Roxo claro */
+  --chart-5: #d9a131; /* Amarelo mais escuro */
+  --radius: 0.5rem;
+  --sidebar: #5c5c85;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f4b942;
+  --sidebar-primary-foreground: #333333;
+  --sidebar-accent: #ffcc4d;
+  --sidebar-accent-foreground: #333333;
+  --sidebar-border: #d5d5e6;
+  --sidebar-ring: #ffcc4d;
+}
+
+.dark {
+  /* Dark mode usando roxo mais escuro para rodapé */
+  --background: #2e2e4a; /* Roxo mais escuro para dark mode */
+  --foreground: #ffffff;
+  --card: #47476d; /* Roxo principal para cards em dark mode */
+  --card-foreground: #ffffff;
+  --popover: #2e2e4a;
+  --popover-foreground: #ffffff;
+  --primary: #f4b942;
+  --primary-foreground: #333333;
+  --secondary: #47476d;
+  --secondary-foreground: #ffffff;
+  --muted: #5c5c85;
+  --muted-foreground: #d5d5e6;
+  --accent: #ffcc4d;
+  --accent-foreground: #333333;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #5c5c85;
+  --input: #47476d;
+  --ring: #ffcc4d;
+  --chart-1: #f4b942;
+  --chart-2: #ffcc4d;
+  --chart-3: #ffe184;
+  --chart-4: #47476d;
+  --chart-5: #d9a131;
+  --sidebar: #47476d;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #f4b942;
+  --sidebar-primary-foreground: #333333;
+  --sidebar-accent: #ffcc4d;
+  --sidebar-accent-foreground: #333333;
+  --sidebar-border: #5c5c85;
+  --sidebar-ring: #ffcc4d;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
