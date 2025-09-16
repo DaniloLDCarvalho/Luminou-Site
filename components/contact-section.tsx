@@ -7,22 +7,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Phone, Mail, User } from "lucide-react"
+import { Phone, Calendar, User } from "lucide-react"
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     phone: "",
-    message: "",
+    contact: "",
+    position: "",
+    cnpj: "",
+    challenge: "",
   })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     // Aqui você pode implementar o envio do formulário
     console.log("Form submitted:", formData)
-    alert("Mensagem enviada! Entraremos em contato em breve.")
-    setFormData({ name: "", email: "", phone: "", message: "" })
+    alert("Reunião agendada! Entraremos em contato em breve.")
+    setFormData({ name: "", phone: "", contact: "", position: "", cnpj: "", challenge: "" })
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -88,50 +90,70 @@ export function ContactSection() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
-                  <Mail className="h-6 w-6 text-primary" />
-                  Envie uma mensagem
+                  <Calendar className="h-6 w-6 text-primary" />
+                  Marque uma reunião
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <Input name="name" placeholder="Seu nome" value={formData.name} onChange={handleChange} required />
-                  </div>
-
-                  <div>
-                    <Input
-                      name="email"
-                      type="email"
-                      placeholder="Seu e-mail"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
+                    <Input name="name" placeholder="Nome" value={formData.name} onChange={handleChange} required />
                   </div>
 
                   <div>
                     <Input
                       name="phone"
                       type="tel"
-                      placeholder="Seu telefone"
+                      placeholder="Celular"
                       value={formData.phone}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div>
-                    <Textarea
-                      name="message"
-                      placeholder="Sua mensagem"
-                      rows={4}
-                      value={formData.message}
                       onChange={handleChange}
                       required
                     />
                   </div>
 
+                  <div>
+                    <Input
+                      name="contact"
+                      type="email"
+                      placeholder="Para Contato"
+                      value={formData.contact}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <Input
+                      name="position"
+                      placeholder="Cargo Empresa"
+                      value={formData.position}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <Input
+                      name="cnpj"
+                      placeholder="CNPJ da Empresa"
+                      value={formData.cnpj}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div>
+                    <Textarea
+                      name="challenge"
+                      placeholder="Qual é o principal desafio que sua empresa enfrenta hoje na área de compras? (opcional)"
+                      rows={4}
+                      value={formData.challenge}
+                      onChange={handleChange}
+                    />
+                  </div>
+
                   <Button type="submit" className="w-full">
-                    Enviar Mensagem
+                    Agendar Reunião
                   </Button>
                 </form>
               </CardContent>

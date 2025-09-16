@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminou - Automatização para Construção</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        :root {
+            --background: #47476d;
+            --foreground: #ffffff;
+            --card: #7d7da3;
+            --card-foreground: #ffffff;
+            --primary: #f4b942;
+            --primary-foreground: #333333;
+            --secondary: #5c5c85;
+            --secondary-foreground: #ffffff;
+            --muted: #7d7da3;
+            --muted-foreground: #d5d5e6;
+            --accent: #f4b942;
+            --accent-foreground: #333333;
+            --border: #d5d5e6;
+            --input: #5c5c85;
+            --ring: #ffcc4d;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        
+        .bg-background { background-color: var(--background); }
+        .bg-card { background-color: var(--card); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .bg-muted { background-color: var(--muted); }
+        .text-foreground { color: var(--foreground); }
+        .text-primary { color: var(--primary); }
+        .text-muted-foreground { color: var(--muted-foreground); }
+        .text-card-foreground { color: var(--card-foreground); }
+        .border-border { border-color: var(--border); }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            padding: 12px 32px;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .card {
+            background-color: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        
+        .icon-circle.primary {
+            background-color: rgba(244, 185, 66, 0.1);
+            color: var(--primary);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="public/images/logo.png" alt="Luminou" class="h-8 w-8">
+                    <span class="text-xl font-bold text-foreground">Luminou</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#sobre" class="text-foreground hover:text-primary transition-colors">Sobre</a>
+                    <a href="#como-funciona" class="text-foreground hover:text-primary transition-colors">Como Funciona</a>
+                    <a href="#contato" class="text-foreground hover:text-primary transition-colors">Contato</a>
+                </nav>
+                <a href="#contato" class="btn-primary">
+                    Fale Conosco
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, var(--background) 0%, rgba(125, 125, 163, 0.3) 50%, var(--background) 100%);">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('public/images/hero-bg.png');"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
+                    <span class="text-foreground">Automatizamos a</span>
+                    <span class="text-primary"> compra de materiais</span>
+                    <span class="text-foreground"> de construção para construtoras</span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Reduza prazos, simplifique processos e garanta eficiência na sua obra.
+                </p>
+                
+                <a href="#contato" class="btn-primary text-lg">
+                    Fale com a gente
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-6">Sobre a Luminou</h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                        Somos uma startup B2B que conecta construtoras a fornecedores de materiais de construção através de automação inteligente.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="icon-circle primary">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground mb-2">Para Construtoras</h3>
+                                <p class="text-muted-foreground">Automatize seus processos de compra e tenha mais tempo para focar no que realmente importa: construir.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="icon-circle primary">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground mb-2">Para Fornecedores</h3>
+                                <p class="text-muted-foreground">Expanda seu alcance e conecte-se com mais construtoras de forma eficiente e automatizada.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-2xl font-bold text-card-foreground mb-4">Nossa Missão</h3>
+                        <p class="text-muted-foreground leading-relaxed">
+                            Revolucionar o setor da construção civil através da tecnologia, criando conexões mais eficientes entre construtoras e fornecedores, reduzindo custos e otimizando processos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="como-funciona" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-6">Como Funciona</h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Nossa plataforma simplifica todo o processo de compra de materiais de construção
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="text-center">
+                        <div class="icon-circle primary mx-auto">
+                            <i data-lucide="search" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">1. Busca Automatizada</h3>
+                        <p class="text-muted-foreground">Nossa IA encontra os melhores fornecedores para seus materiais específicos</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="icon-circle primary mx-auto">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">2. Rapidez</h3>
+                        <p class="text-muted-foreground">Processos que levavam dias agora são concluídos em minutos</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="icon-circle primary mx-auto">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-foreground mb-3">3. Conexão Direta</h3>
+                        <p class="text-muted-foreground">Conectamos você diretamente com fornecedores qualificados</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-2xl font-bold text-card-foreground mb-4">Benefícios para Construtoras</h3>
+                        <ul class="space-y-3 text-muted-foreground">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Redução de até 70% no tempo de compra</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Melhores preços através de comparação automática</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Fornecedores pré-qualificados</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-2xl font-bold text-card-foreground mb-4">Benefícios para Fornecedores</h3>
+                        <ul class="space-y-3 text-muted-foreground">
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Acesso a mais oportunidades de negócio</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Processo de vendas automatizado</span>
+                            </li>
+                            <li class="flex items-center space-x-3">
+                                <i data-lucide="check" class="w-5 h-5 text-primary"></i>
+                                <span>Redução de custos operacionais</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-6">Entre em Contato</h2>
+                    <p class="text-xl text-muted-foreground">
+                        Pronto para revolucionar seus processos de compra? Fale com nossos especialistas.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="icon-circle primary">
+                                <i data-lucide="user" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground">Vinicius Torres</h3>
+                                <p class="text-muted-foreground">Co-fundador & CEO</p>
+                                <a href="mailto:vinicius@luminou.com" class="text-primary hover:underline">vinicius@luminou.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="icon-circle primary">
+                                <i data-lucide="user" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-foreground">Gabriel Oliveira</h3>
+                                <p class="text-muted-foreground">Co-fundador & CTO</p>
+                                <a href="mailto:gabriel@luminou.com" class="text-primary hover:underline">gabriel@luminou.com</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="text-2xl font-bold text-card-foreground mb-6">Vamos Conversar</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-card-foreground mb-2">Nome</label>
+                                <input type="text" class="w-full px-4 py-2 rounded-lg border border-border bg-input text-foreground focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-card-foreground mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-2 rounded-lg border border-border bg-input text-foreground focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-card-foreground mb-2">Mensagem</label>
+                                <textarea rows="4" class="w-full px-4 py-2 rounded-lg border border-border bg-input text-foreground focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-full justify-center">
+                                Enviar Mensagem
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12" style="background-color: #2e2e4a;">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                        <img src="public/images/logo.png" alt="Luminou" class="h-8 w-8">
+                        <span class="text-xl font-bold text-foreground">Luminou</span>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <p class="text-muted-foreground mb-2">
+                            Automatizando a construção do futuro
+                        </p>
+                        <p class="text-sm text-muted-foreground">
+                            © 2024 Luminou. Todos os direitos reservados.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
